@@ -1,0 +1,76 @@
+import discord
+from discord.ext import commands
+import random
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'We have logged in as {bot.user}')
+
+EjR = [
+        "Botellas de agua o refresco",
+        "Envases de shampoo y jabón líquido",
+        "Tuppers de cocina",
+        "Tapas de botellas",
+        "Jarras plásticas",
+        "Bolsas de supermercado reutilizables",
+        "Envases de detergente y suavizante",
+        "Cubetas o baldes",
+        "Botellas de aceite de cocina",
+        "Cajas plásticas para almacenamiento"
+    ]
+
+EjO = [
+        "Una hoja seca ",
+        "Un trozo de madera",
+        "Una manzana",
+        "Un hueso de pollo",
+        "Una pluma de ave",
+        "Una cáscara de huevo",
+        "Un pedazo de cartón",
+        "Una flor",
+        "Un pedazo de cuero",
+        "Un algodón"
+    ]
+
+EjV = ["Yogur natural – Vence aproximadamente 21 días después de su fabricación, si se mantiene refrigerado.",
+        "Ibuprofeno en tabletas – Tiene una vida útil de 2 a 3 años desde la fecha de producción, siempre que esté bien almacenado.",
+        "Protector solar – Vence en 2 a 3 años, pero puede perder eficacia antes si se expone al calor o la luz.",
+        "Pan de molde – Suele vencer en 5 a 7 días si se guarda a temperatura ambiente; puede durar más en refrigeración.",
+        "Antibiótico líquido (amoxicilina reconstituida) – Vence en 7 a 14 días después de preparado, y debe mantenerse refrigerado.",
+        "Maquillaje líquido (base) – Vence en 6 a 12 meses después de abierto, por riesgo de contaminación bacteriana.",
+        "Conservas enlatadas (atún, frijoles, etc.) – Pueden durar 1 a 5 años, dependiendo del tipo y condiciones de almacenamiento.",
+        "Crema hidratante facial – Vence en 1 a 2 años, aunque puede variar si contiene ingredientes naturales.",
+        "Leche pasteurizada – Vence en 7 días desde la fecha de producción, aunque algunas versiones ultra pasteurizadas duran más.",
+        "Shampoo comercial – Tiene una vida útil de 2 a 3 años, aunque puede perder aroma o textura con el tiempo."
+    ]
+
+
+@bot.command()
+async def EjemplosOrganicos(ctx):
+    await ctx.send(random.choice(EjO))
+
+
+@bot.command()
+async def EjemplosReciclables(ctx):
+    await ctx.send(random.choice(EjR))
+
+@bot.command()
+async def Vencimiento(ctx):
+    await ctx.send(random.choice(EjV))
+
+@bot.command()
+async def ContaminacionAmbiental(ctx):
+    await ctx.send("La contaminación ambiental ocurre cuando algo dañino se introduce en el medioambiente, como basura, humo, químicos o ruido, y afecta negativamente a la naturaleza y a los seres vivos. \n" 
+    "Ejemplo: Si alguien tira plástico al río, ese plástico contamina el agua y puede dañar a los peces y a quienes la usan.")
+    
+@bot.command()
+async def Medioambiente(ctx):
+    await ctx.send("El medioambiente es todo lo que nos rodea: el aire que respiramos, el agua que bebemos, los árboles, los animales, el suelo, el clima… incluso nosotros formamos parte de él. Es el conjunto de elementos naturales y humanos que hacen posible la vida en la Tierra. \n" 
+    "Ejemplo: Cuando vas a la playa y ves el mar, la arena, los peces y el sol, estás viendo parte del medioambiente.")
+
+bot.run("") 
